@@ -1,36 +1,43 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Groundswell
 
-## Getting Started
+Marketing site for Groundswell, an invite-only summit at UC San Diego.
+Next.js (App Router), TypeScript, Tailwind CSS, Framer Motion and a small raw WebGL shader.
 
-First, run the development server:
+## Run it
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Then open http://localhost:3000.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Before launch
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+In `content.ts`, replace the two placeholders at the top of the file:
 
-## Learn More
+- `interestForm`: `[INTEREST FORM URL]`, the full form URL
+- `contactEmail`: `[CONTACT EMAIL]`, the address only, without `mailto:`
 
-To learn more about Next.js, take a look at the following resources:
+Until then, the buttons in the two cards at the bottom of the page do not lead anywhere useful.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Edit the content
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+All copy, links, stats and page metadata are in `content.ts`. Save the file and the dev server updates.
 
-## Deploy on Vercel
+- Section order: `app/page.tsx`
+- Colours and fonts: the `@theme` block in `app/globals.css` (the shader and SVG lines hold the accent separately, in `lib/swell-gl.ts`, `components/visuals/SwellField.tsx` and `components/visuals/RoomField.tsx`)
+- Social card: replace `app/opengraph-image.png` (1200 x 630) and its `.alt.txt`. It is an image, so it does not follow edits to `content.ts`.
+- Icons: `app/icon.svg`, `app/favicon.ico`, `app/apple-icon.png`
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Tune the waves
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+`lib/swell.ts` holds the line count, height and width of the swell for desktop and mobile. The formula appears there twice, once for the static SVG and once for the shader; change both together.
+
+The SVG is what loads first. WebGL takes over where a GPU is available, and pauses when the hero is off screen or the tab is hidden. The SVG stays for reduced motion, missing WebGL, or a device that can't keep up.
+
+## Deploy to Vercel
+
+1. Push this folder to a GitHub repository.
+2. At vercel.com/new, import the repository. The defaults are correct and no environment variables are needed.
+3. Add your domain under Settings > Domains, then redeploy so social image links use it.
