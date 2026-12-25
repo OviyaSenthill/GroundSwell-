@@ -9,8 +9,8 @@
   --color-lagoon-deep: #014a50;
   --color-ink: #0d2b36;
 
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-grotesk), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
 
   --radius-card: 18px;
   --ease-swell: cubic-bezier(0.22, 0.8, 0.24, 1);

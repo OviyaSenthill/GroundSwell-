@@ -40,6 +40,7 @@ export const hero = {
   secondary: { label: "Partner with us", href: "#partner" },
 };
 
+/** The drawn wordmark is fixed artwork: see EntwinedWordmark.tsx. */
 export const definition = {
   word: "groundswell",
   pronunciation: "/ˈɡraʊndswel/",

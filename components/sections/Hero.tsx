@@ -34,7 +34,7 @@ export function Hero() {
             initial={{ y: 28 }}
             animate={{ y: 0 }}
             transition={{ duration: 1.4, ease }}
-            className="max-w-[10.2em] text-[clamp(2.6rem,min(5.6vw,9svh),6.25rem)] font-medium leading-[1] tracking-[-0.04em]"
+            className="max-w-[10.2em] text-[clamp(2.6rem,min(5.6vw,9svh),6.25rem)] font-medium leading-[1] tracking-[-0.045em]"
           >
             {hero.headline}
           </m.h1>

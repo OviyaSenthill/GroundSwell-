@@ -20,7 +20,7 @@ export function SectionHeading({
   return (
     <h2
       id={id}
-      className={`mt-6 whitespace-pre-line text-[clamp(2.25rem,4.6vw,4rem)] font-medium leading-[1.04] tracking-[-0.03em] ${className}`}
+      className={`mt-6 whitespace-pre-line text-[clamp(2.25rem,4.6vw,4rem)] font-medium leading-[1.04] tracking-[-0.04em] ${className}`}
     >
       {children}
     </h2>

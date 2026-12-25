@@ -1,5 +1,5 @@
 import { Reveal } from "@/components/ui/Reveal";
-import { Wordmark } from "@/components/ui/Wordmark";
+import { EntwinedWordmark } from "@/components/visuals/EntwinedWordmark";
 import { definition } from "@/content";
 
 /** The name as a dictionary entry, just below the hero's waterline. */
@@ -7,13 +7,15 @@ export function Definition() {
   return (
     <section
       aria-labelledby="definition-heading"
-      className="surface-deep pb-16 pt-14 lg:pb-24 lg:pt-20"
+      className="surface-deep overflow-hidden pb-16 pt-6 lg:pb-20 lg:pt-8"
     >
+      <h2 id="definition-heading" className="sr-only">
+        {definition.word}
+      </h2>
+      <EntwinedWordmark className="h-[max(20.8vw,min(10.5rem,44vw))] w-full" />
       <div className="shell">
-        <Wordmark id="definition-heading">{definition.word}</Wordmark>
         <Reveal
-          delay={0.2}
-          className="mt-8 grid gap-8 border-t border-line pt-7 md:grid-cols-[1fr_2fr] lg:mt-10 lg:gap-16"
+          className="mt-6 grid gap-8 md:grid-cols-[1fr_2fr] lg:gap-16"
         >
           <p className="text-base text-muted sm:text-lg">
             {definition.pronunciation}

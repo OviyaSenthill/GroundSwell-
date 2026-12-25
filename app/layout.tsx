@@ -1,14 +1,10 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Space_Grotesk } from "next/font/google";
+import { Geist } from "next/font/google";
 import { MotionProvider } from "@/components/ui/MotionProvider";
 import { site } from "@/content";
 import "./globals.css";
 
-const inter = Inter({ variable: "--font-inter", subsets: ["latin"] });
-const grotesk = Space_Grotesk({
-  variable: "--font-grotesk",
-  subsets: ["latin"],
-});
+const geist = Geist({ variable: "--font-geist", subsets: ["latin"] });
 
 // Vercel sets this to the production domain; it makes social image URLs absolute.
 const productionHost = process.env.VERCEL_PROJECT_PRODUCTION_URL;
@@ -45,7 +41,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="en"
       data-scroll-behavior="smooth"
-      className={`${inter.variable} ${grotesk.variable} antialiased`}
+      className={`${geist.variable} antialiased`}
     >
       <body className="font-sans">
         <noscript>
