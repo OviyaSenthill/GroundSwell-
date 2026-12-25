@@ -13,21 +13,20 @@ export function Definition() {
         {definition.word}
       </h2>
       <EntwinedWordmark className="h-[max(20.8vw,min(10.5rem,44vw))] w-full" />
-      <div className="shell">
-        <Reveal
-          className="mt-6 grid gap-8 md:grid-cols-[1fr_2fr] lg:gap-16"
-        >
-          <p className="text-base text-muted sm:text-lg">
-            {definition.pronunciation}
-            <span className="ml-4 text-accent">{definition.partOfSpeech}</span>
+      <div className="shell relative -mt-5 md:-mt-[3.5vw]">
+        <Reveal className="mx-auto max-w-[38rem]">
+          <p className="flex flex-wrap gap-x-3 text-lg text-muted">
+            <span>{definition.syllables}</span>
+            <span>{definition.pronunciation}</span>
           </p>
-          <ol className="grid gap-6 sm:grid-cols-2 sm:gap-10">
-            {definition.senses.map((sense, i) => (
-              <li key={sense} className="flex gap-4 text-lg leading-relaxed">
-                <span aria-hidden="true" className="tabular-nums text-accent">
-                  {i + 1}
+          <p className="mt-3 text-lg italic text-accent">{definition.partOfSpeech}</p>
+          <ol className="mt-3 list-decimal space-y-4 pl-6 text-lg leading-normal marker:text-accent">
+            {definition.senses.map((sense) => (
+              <li key={sense.meaning} className="pl-2">
+                {sense.meaning}
+                <span className="mt-0.5 block text-base text-muted">
+                  “{sense.example}”
                 </span>
-                {sense}
               </li>
             ))}
           </ol>

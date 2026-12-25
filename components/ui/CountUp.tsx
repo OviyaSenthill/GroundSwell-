@@ -22,8 +22,8 @@ export function CountUp({
     const el = ref.current;
     if (!el || !inView || reduced || value === 0) return;
     const controls = animate(0, value, {
-      duration: Math.min(2.4, 1 + value / 50),
-      ease: [0.16, 0.7, 0.3, 1],
+      duration: 1.2,
+      ease: [0.3, 0.4, 0.5, 1],
       onUpdate: (v) => {
         el.textContent = `${prefix}${Math.round(v)}`;
       },

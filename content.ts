@@ -43,11 +43,19 @@ export const hero = {
 /** The drawn wordmark is fixed artwork: see EntwinedWordmark.tsx. */
 export const definition = {
   word: "groundswell",
+  syllables: "ground·swell",
   pronunciation: "/ˈɡraʊndswel/",
   partOfSpeech: "noun",
   senses: [
-    "A large or extensive swell in the sea.",
-    "A buildup of opinion or feeling in a large section of the population.",
+    {
+      meaning: "a large or extensive swell in the sea.",
+      example: "the groundswell rose long before it reached the shore",
+    },
+    {
+      meaning:
+        "a buildup of opinion or feeling in a large section of the population.",
+      example: "a groundswell of support for bold ideas",
+    },
   ],
 };
 
