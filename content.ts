@@ -40,6 +40,16 @@ export const hero = {
   secondary: { label: "Partner with us", href: "#partner" },
 };
 
+export const definition = {
+  word: "groundswell",
+  pronunciation: "/ˈɡraʊndswel/",
+  partOfSpeech: "noun",
+  senses: [
+    "A large or extensive swell in the sea.",
+    "A buildup of opinion or feeling in a large section of the population.",
+  ],
+};
+
 export const stats = [
   { prefix: "~", value: 80, label: "guests" },
   { prefix: "", value: 5, label: "communities" },

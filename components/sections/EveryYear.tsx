@@ -8,7 +8,7 @@ export function EveryYear() {
     <section
       id="every-year"
       aria-labelledby="every-year-heading"
-      className="bg-panel py-16 lg:py-24"
+      className="surface-deep py-16 lg:py-24"
     >
       <div className="shell grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
         <Ripples rings={everyYear.rings} />
@@ -17,7 +17,7 @@ export function EveryYear() {
           <SectionHeading id="every-year-heading">
             {everyYear.heading}
           </SectionHeading>
-          <p className="mt-7 max-w-[36rem] text-lg leading-[1.7] text-mist lg:text-xl lg:leading-[1.7]">
+          <p className="mt-7 max-w-[36rem] text-lg leading-[1.7] text-muted lg:text-xl lg:leading-[1.7]">
             {everyYear.body}
           </p>
         </Reveal>

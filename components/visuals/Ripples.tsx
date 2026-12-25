@@ -37,12 +37,12 @@ export function Ripples({ rings }: { rings: string[] }) {
             cx={CENTER}
             cy={CENTER}
             r={OUTER}
-            className="ripple stroke-glass"
+            className="ripple stroke-accent"
             vectorEffect="non-scaling-stroke"
             style={{ animationDelay: `${i * -6}s` }}
           />
         ))}
-        <circle cx={CENTER} cy={CENTER} r="4" className="fill-glass" />
+        <circle cx={CENTER} cy={CENTER} r="4" className="fill-accent" />
         {rings.map((year, i) => {
           const r = INNER + i * step;
           return (
@@ -58,7 +58,7 @@ export function Ripples({ rings }: { rings: string[] }) {
                 cx={CENTER}
                 cy={CENTER}
                 r={r}
-                className="stroke-glass"
+                className="stroke-accent"
                 strokeOpacity={0.85 - (0.6 * i) / Math.max(1, rings.length - 1)}
                 strokeWidth="1.25"
               />
@@ -69,7 +69,7 @@ export function Ripples({ rings }: { rings: string[] }) {
                 dy="0.35em"
                 textAnchor="middle"
                 strokeWidth="16"
-                className="fill-mist stroke-panel font-display text-[22px] tabular-nums [paint-order:stroke] sm:text-[15px]"
+                className="fill-muted stroke-surface font-display text-[22px] tabular-nums [paint-order:stroke] sm:text-[15px]"
               >
                 {year}
               </text>

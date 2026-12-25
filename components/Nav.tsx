@@ -48,7 +48,7 @@ export function Nav() {
     <header className="fixed inset-x-0 top-0 z-50">
       <div
         aria-hidden="true"
-        className={`absolute inset-0 border-b border-glass/15 bg-ink/75 backdrop-blur-md transition-opacity duration-500 ${
+        className={`absolute inset-0 border-b border-line bg-foam/85 backdrop-blur-md transition-opacity duration-500 ${
           scrolled && !open ? "opacity-100" : "opacity-0"
         }`}
       />
@@ -61,7 +61,7 @@ export function Nav() {
           onClick={() => setOpen(false)}
           className="flex min-h-11 items-center gap-2.5 font-display text-lg font-medium tracking-[-0.01em]"
         >
-          <WaveMark className="size-7 text-glass" />
+          <WaveMark className="size-7 text-accent" />
           {site.name}
         </a>
 
@@ -71,7 +71,7 @@ export function Nav() {
               <li key={link.href}>
                 <a
                   href={link.href}
-                  className="py-3 text-[0.9375rem] text-mist transition-colors duration-300 hover:text-foam"
+                  className="py-3 text-[0.9375rem] text-muted transition-colors duration-300 hover:text-fg"
                 >
                   {link.label}
                 </a>
@@ -89,7 +89,7 @@ export function Nav() {
           aria-expanded={open}
           aria-controls="mobile-menu"
           onClick={() => setOpen((v) => !v)}
-          className="min-h-11 rounded-full border border-glass/40 bg-ink/40 px-5 text-sm font-medium lg:hidden"
+          className="min-h-11 rounded-full border border-accent/50 bg-foam/70 px-5 text-sm font-medium lg:hidden"
         >
           {open ? "Close" : "Menu"}
         </button>
@@ -97,14 +97,14 @@ export function Nav() {
 
       <div
         id="mobile-menu"
-        className={`fixed inset-0 overflow-y-auto bg-ink transition-[opacity,visibility] duration-300 lg:hidden ${
+        className={`fixed inset-0 overflow-y-auto bg-foam transition-[opacity,visibility] duration-300 lg:hidden ${
           open ? "visible opacity-100" : "invisible opacity-0"
         }`}
       >
         <div className="shell flex min-h-full flex-col justify-between gap-10 pb-10 pt-28">
           <ul>
             {nav.links.map((link) => (
-              <li key={link.href} className="border-b border-glass/15">
+              <li key={link.href} className="border-b border-line">
                 <a
                   href={link.href}
                   onClick={() => setOpen(false)}

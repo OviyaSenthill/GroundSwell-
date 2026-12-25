@@ -8,8 +8,10 @@ const GROUPS = 5;
 const PER_GROUP = 16; // 5 x 16 = 80 dots, one per guest
 const COUNT = GROUPS * PER_GROUP;
 const GOLDEN_ANGLE = Math.PI * (3 - Math.sqrt(5));
-const GLASS = "143, 220, 207";
-const FOAM = "233, 239, 236";
+const TEAL = "1, 101, 108";
+/** Dot colour per group; keep in step with GroupMark. */
+const COLORS = ["1, 86, 92", "13, 43, 54", "37, 159, 175", TEAL, "13, 43, 54"];
+const HOLLOW = "#eef4f5";
 
 /** Where each dot starts (its own group) and ends (mixed), in -1..1 space. */
 const dots = Array.from({ length: COUNT }, (_, i) => {
@@ -85,7 +87,7 @@ export function RoomField({ active }: { active: number | null }) {
           const alpha =
             0.55 * (1 - distance / reach) * points[i].mix * points[j].mix * strength;
           if (alpha < 0.01) continue;
-          ctx.strokeStyle = `rgba(${GLASS}, ${alpha})`;
+          ctx.strokeStyle = `rgba(${TEAL}, ${alpha})`;
           ctx.beginPath();
           ctx.moveTo(points[i].x, points[i].y);
           ctx.lineTo(points[j].x, points[j].y);
@@ -96,7 +98,7 @@ export function RoomField({ active }: { active: number | null }) {
       const r = Math.max(3, size * 0.0085);
       dots.forEach(({ group }, i) => {
         const { x, y } = points[i];
-        const color = `rgba(${group === 2 || group === 3 ? FOAM : GLASS}, ${0.2 + 0.8 * emphasis[group]})`;
+        const color = `rgba(${COLORS[group]}, ${0.2 + 0.8 * emphasis[group]})`;
         const circle = (radius: number) => {
           ctx.beginPath();
           ctx.arc(x, y, radius, 0, Math.PI * 2);
@@ -110,7 +112,7 @@ export function RoomField({ active }: { active: number | null }) {
         }
         // Ring marks are hollow: clear the lines behind them first.
         circle(group === 4 ? r * 1.25 : r);
-        ctx.fillStyle = "#0f2733";
+        ctx.fillStyle = HOLLOW;
         ctx.fill();
         ctx.stroke();
         if (group === 4) {

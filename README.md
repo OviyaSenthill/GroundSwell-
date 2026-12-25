@@ -26,15 +26,19 @@ Until then, the buttons in the two cards at the bottom of the page do not lead a
 All copy, links, stats and page metadata are in `content.ts`. Save the file and the dev server updates.
 
 - Section order: `app/page.tsx`
-- Colours and fonts: the `@theme` block in `app/globals.css` (the shader and SVG lines hold the accent separately, in `lib/swell-gl.ts`, `components/visuals/SwellField.tsx` and `components/visuals/RoomField.tsx`)
+- Colours and fonts: the top of `app/globals.css`. Each section picks a `surface-*` class (foam, tide, sand or deep) that sets its text and border colours. The wave art and the dot visual keep their own colours, in `scripts/build-wave.mjs` and `components/visuals/RoomField.tsx`.
 - Social card: replace `app/opengraph-image.png` (1200 x 630) and its `.alt.txt`. It is an image, so it does not follow edits to `content.ts`.
 - Icons: `app/icon.svg`, `app/favicon.ico`, `app/apple-icon.png`
 
-## Tune the waves
+## Change the hero wave
 
-`lib/swell.ts` holds the line count, height and width of the swell for desktop and mobile. The formula appears there twice, once for the static SVG and once for the shader; change both together.
+`scripts/build-wave.mjs` draws the wave as three SVG layers in `public/wave`. Edit shapes or colours there, then run:
 
-The SVG is what loads first. WebGL takes over where a GPU is available, and pauses when the hero is off screen or the tab is hidden. The SVG stays for reduced motion, missing WebGL, or a device that can't keep up.
+```bash
+npm run wave
+```
+
+The SVGs load first. Where a GPU is available, `lib/wave-gl.ts` animates the same three layers in a WebGL shader, and pauses when the hero is off screen or the tab is hidden. The still picture stays for reduced motion, missing WebGL, or a device that can't keep up. Speed and movement are the numbers in the fragment shader.
 
 ## Deploy to Vercel
 

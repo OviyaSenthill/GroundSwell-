@@ -4,8 +4,10 @@ import { m, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
 
 const surfaces = {
-  ink: { from: "bg-panel", fill: "fill-ink" },
-  panel: { from: "bg-ink", fill: "fill-panel" },
+  foam: { bg: "bg-foam", fill: "fill-foam" },
+  tide: { bg: "bg-tide", fill: "fill-tide" },
+  sand: { bg: "bg-sand", fill: "fill-sand" },
+  deep: { bg: "bg-deep", fill: "fill-deep" },
 };
 
 /** Crest lines in a 1200 x 120 box; each fills down to the next section. */
@@ -17,13 +19,14 @@ const shapes = [
 ];
 
 type WaveDividerProps = {
-  /** Background of the section below; the one above is the other surface. */
+  /** Backgrounds of the sections above and below. */
+  from: keyof typeof surfaces;
   to: keyof typeof surfaces;
   shape: number;
 };
 
-/** A soft swell between sections that drifts sideways a little on scroll. */
-export function WaveDivider({ to, shape }: WaveDividerProps) {
+/** Flat, layered swells between sections that drift a little on scroll. */
+export function WaveDivider({ from, to, shape }: WaveDividerProps) {
   const ref = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({
     target: ref,
@@ -31,13 +34,12 @@ export function WaveDivider({ to, shape }: WaveDividerProps) {
   });
   const x = useTransform(scrollYProgress, [0, 1], ["-3%", "3%"]);
   const crest = shapes[shape % shapes.length];
-  const { from, fill } = surfaces[to];
 
   return (
     <div
       ref={ref}
       aria-hidden="true"
-      className={`relative -mb-px h-20 overflow-hidden sm:h-28 lg:h-36 ${from}`}
+      className={`relative -mb-px h-20 overflow-hidden sm:h-28 lg:h-36 ${surfaces[from].bg}`}
     >
       <m.div data-motion style={{ x }} className="absolute -inset-x-[5%] inset-y-0">
         <svg
@@ -46,17 +48,20 @@ export function WaveDivider({ to, shape }: WaveDividerProps) {
           fill="none"
           className="size-full"
         >
-          <path d={`${crest}V121H0Z`} className={fill} />
-          {[0, 1, 2].map((i) => (
-            <path
-              key={i}
-              d={crest}
-              transform={`translate(0 ${i * 9}) `}
-              className="stroke-glass"
-              strokeOpacity={[0.4, 0.18, 0.08][i]}
-              vectorEffect="non-scaling-stroke"
-            />
-          ))}
+          <path d={`${shapes[(shape + 2) % 4]}V121H0Z`} className="fill-lagoon" opacity=".28" />
+          <path
+            d={`${crest}V140H0Z`}
+            transform="translate(0 -11)"
+            className="fill-lagoon"
+            opacity=".5"
+          />
+          <path d={`${crest}V121H0Z`} className={surfaces[to].fill} />
+          <path
+            d={crest}
+            className="stroke-foam"
+            strokeWidth="3"
+            vectorEffect="non-scaling-stroke"
+          />
         </svg>
       </m.div>
     </div>

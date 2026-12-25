@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 
 export function SectionLabel({ children }: { children: ReactNode }) {
   return (
-    <p className="text-xs font-medium uppercase tracking-[0.2em] text-glass sm:text-[0.8125rem]">
+    <p className="text-xs font-medium uppercase tracking-[0.2em] text-accent sm:text-[0.8125rem]">
       {children}
     </p>
   );

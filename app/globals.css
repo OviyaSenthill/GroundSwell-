@@ -1,11 +1,13 @@
 @import "tailwindcss";
 
 @theme {
-  --color-ink: #0b1f2a;
-  --color-panel: #0f2733;
-  --color-foam: #e9efec;
-  --color-mist: #b7c6c1;
-  --color-glass: #8fdccf;
+  --color-foam: #eef4f5;
+  --color-tide: #d3e3e8;
+  --color-sand: #e9e2d8;
+  --color-deep: #01656c;
+  --color-lagoon: #259faf;
+  --color-lagoon-deep: #014a50;
+  --color-ink: #0d2b36;
 
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-grotesk), ui-sans-serif, system-ui, sans-serif;
@@ -14,25 +16,43 @@
   --ease-swell: cubic-bezier(0.22, 0.8, 0.24, 1);
 }
 
+/* These follow whichever surface-* class the element sits in. */
+@theme inline {
+  --color-surface: var(--surface);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-line: var(--line);
+  --color-card: var(--card);
+}
+
 @layer base {
+  :root {
+    --surface: var(--color-foam);
+    --fg: var(--color-ink);
+    --muted: #35525d;
+    --accent: #01656c;
+    --line: rgb(1 101 108 / 0.24);
+    --card: rgb(255 255 255 / 0.55);
+  }
+
   html {
-    background: var(--color-ink);
-    color-scheme: dark;
+    background: var(--color-foam);
     scroll-padding-top: 6rem;
   }
 
   body {
-    background: var(--color-ink);
-    color: var(--color-foam);
+    background: var(--surface);
+    color: var(--fg);
   }
 
   ::selection {
-    background: var(--color-glass);
+    background: var(--color-lagoon);
     color: var(--color-ink);
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-glass);
+    outline: 2px solid var(--accent);
     outline-offset: 4px;
   }
 
@@ -45,6 +65,33 @@
 
   p {
     text-wrap: pretty;
+  }
+}
+
+@layer components {
+  .surface-foam,
+  .surface-tide,
+  .surface-sand,
+  .surface-deep {
+    background: var(--surface);
+    color: var(--fg);
+  }
+
+  .surface-tide {
+    --surface: var(--color-tide);
+  }
+
+  .surface-sand {
+    --surface: var(--color-sand);
+  }
+
+  .surface-deep {
+    --surface: var(--color-deep);
+    --fg: #f1f7f7;
+    --muted: #d3e8eb;
+    --accent: #bfe8ea;
+    --line: rgb(163 219 224 / 0.3);
+    --card: rgb(1 63 71 / 0.45);
   }
 }
 
@@ -61,58 +108,33 @@
   inset: 0;
   z-index: 40;
   pointer-events: none;
-  opacity: 0.09;
+  opacity: 0.1;
   background-size: 180px 180px;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .91 0 0 0 0 .94 0 0 0 0 .93 2.4 0 0 0 -1.12'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
-}
-
-/* Keeps hero text legible over the swell without hiding the lines. */
-.hero-scrim {
-  background:
-    linear-gradient(
-      to bottom,
-      rgb(11 31 42 / 0.55),
-      transparent 28%,
-      transparent 86%,
-      var(--color-ink)
-    ),
-    radial-gradient(
-      ellipse 62% 60% at 22% 56%,
-      rgb(11 31 42 / 0.82),
-      rgb(11 31 42 / 0.6) 50%,
-      transparent
-    );
-}
-
-@media (width < 48rem) {
-  .hero-scrim {
-    background: linear-gradient(
-      to bottom,
-      rgb(11 31 42 / 0.6),
-      rgb(11 31 42 / 0.68) 72%,
-      transparent 86%,
-      var(--color-ink)
-    );
-  }
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .05 0 0 0 0 .2 0 0 0 0 .25 2.4 0 0 0 -1.12'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
 /*
- * Sits behind hero text and moves with it, so a bright line passing underneath
- * never drops contrast below 4.5:1 (body) or 3:1 (headline). Keep it on a plain
- * wrapper: on an animated element it would paint over neighbouring text.
+ * The hero artboard. --unit is one artboard height (1000 units); the layers
+ * are 1160 units tall and overhang by 100 so they can move without gaps.
  */
-.text-scrim {
-  position: relative;
+.hero-art {
+  --unit: min(62.5vw, 100svh);
 }
 
-.text-scrim::before {
-  content: "";
+.hero-art img {
   position: absolute;
-  z-index: -1;
-  inset: -1.75rem -2.5rem;
-  border-radius: 3rem;
-  background: rgb(11 31 42 / var(--scrim, 0.74));
-  filter: blur(18px);
+  right: calc(var(--unit) * var(--shift, -0.1));
+  bottom: calc(var(--unit) * -0.1);
+  height: calc(var(--unit) * 1.16);
+  width: auto;
+  max-width: none;
+}
+
+@media (width < 48rem) {
+  .hero-art {
+    --unit: 112vw;
+    --shift: -0.14;
+  }
 }
 
 /* Rings that travel outward across the yearly ripple visual. */

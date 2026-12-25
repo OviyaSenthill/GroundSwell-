@@ -2,9 +2,9 @@ import type { ReactNode } from "react";
 
 const styles = {
   filled:
-    "bg-glass text-ink hover:bg-foam hover:shadow-[0_0_36px_-6px_rgb(143_220_207/0.55)]",
+    "bg-accent text-foam hover:bg-lagoon-deep hover:shadow-[0_0_36px_-6px_rgb(37_159_175/0.6)]",
   outline:
-    "border border-glass/50 bg-ink/40 text-foam hover:border-glass hover:bg-glass/10",
+    "border border-accent/60 bg-foam/70 text-fg hover:border-accent hover:bg-foam",
 };
 
 const sizes = {

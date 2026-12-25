@@ -16,14 +16,14 @@ export function Room() {
     <section
       id="room"
       aria-labelledby="room-heading"
-      className="bg-panel py-20 lg:py-28"
+      className="surface-tide py-20 lg:py-28"
     >
       <div className="shell">
         <div className="grid items-center gap-10 lg:grid-cols-[1.1fr_1fr] lg:gap-16">
           <Reveal>
             <SectionLabel>{room.label}</SectionLabel>
             <SectionHeading id="room-heading">{room.heading}</SectionHeading>
-            <p className="mt-7 max-w-[32rem] text-lg leading-relaxed text-mist lg:text-xl">
+            <p className="mt-7 max-w-[32rem] text-lg leading-relaxed text-muted lg:text-xl">
               {room.subhead}
             </p>
           </Reveal>
@@ -46,7 +46,7 @@ export function Room() {
                 <h3 className="mt-6 text-xl font-medium tracking-[-0.015em] xl:mt-auto xl:pt-8">
                   {group.title}
                 </h3>
-                <p className="mt-3 leading-relaxed text-mist xl:min-h-26">
+                <p className="mt-3 leading-relaxed text-muted xl:min-h-26">
                   {group.body}
                 </p>
               </Card>

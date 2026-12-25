@@ -3,7 +3,7 @@
 import { m } from "framer-motion";
 import { ButtonLink } from "@/components/ui/Button";
 import { SectionLabel } from "@/components/ui/Typography";
-import { SwellField } from "@/components/visuals/SwellField";
+import { HeroWave } from "@/components/visuals/HeroWave";
 import { hero } from "@/content";
 
 const ease = [0.22, 0.8, 0.24, 1] as const;
@@ -21,29 +21,28 @@ export function Hero() {
       aria-labelledby="hero-heading"
       className="relative isolate flex min-h-svh flex-col justify-center overflow-hidden"
     >
-      <SwellField />
-      <div aria-hidden="true" className="hero-scrim absolute inset-0 -z-10" />
-      <div className="shell pb-24 pt-28 lg:pt-32">
+      <HeroWave />
+      <div className="shell pb-[106vw] pt-28 md:pb-[24vw] md:pt-32 lg:pb-[max(9rem,17svh)]">
         <m.div {...fadeUp(0.1)}>
           <SectionLabel>{hero.label}</SectionLabel>
         </m.div>
         {/* The headline rises but never fades, so it paints immediately. */}
-        <div className="text-scrim mt-6 w-fit [--scrim:0.5]">
+        <div className="mt-6">
           <m.h1
             id="hero-heading"
             data-motion
             initial={{ y: 28 }}
             animate={{ y: 0 }}
             transition={{ duration: 1.4, ease }}
-            className="max-w-[13.2em] text-[clamp(2.6rem,min(6.6vw,11.4svh),6.875rem)] font-medium leading-[0.98] tracking-[-0.04em]"
+            className="max-w-[10.2em] text-[clamp(2.6rem,min(5.6vw,9svh),6.25rem)] font-medium leading-[1] tracking-[-0.04em]"
           >
             {hero.headline}
           </m.h1>
         </div>
-        <div className="text-scrim mt-7 max-w-[38rem] lg:mt-9">
+        <div className="mt-7 max-w-[34rem]">
           <m.p
             {...fadeUp(0.3)}
-            className="text-base leading-relaxed text-mist sm:text-lg"
+            className="text-base leading-relaxed text-muted sm:text-lg"
           >
             {hero.subhead}
           </m.p>
