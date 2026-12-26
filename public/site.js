@@ -161,7 +161,9 @@ am=clamp(max(a.w,0.)+lit*.85,0.,1.);sh=clamp(1.3-(z-1.)*1.9,.14,1.25)*cut*(1.+li
   /* the list works with or without the drawing */
   const tp=[...$('tp').children];let shown=-1;const go=k=>{if(k===shown)return;shown=k;tp.forEach((e,i)=>e.classList.toggle('on',i<=k));rows.forEach((q,n)=>{q.classList.toggle('on',n===k);q.firstElementChild.setAttribute('aria-pressed',n===k)});td.innerHTML=rows[k].querySelector('p').innerHTML;if(!still){td.classList.remove('sw1');void td.offsetWidth;td.classList.add('sw1')}};go(0);
   /* the last stretch of the pin rests on the last machine */
-  let quiet=0;const n=rows.length,seen=pinned($('tpin'),n-.55,t=>{const q=Math.min(n-1,t);if(performance.now()<quiet)return;shape(still?Math.round(q):q);go(Math.round(q-.12))});rows.forEach((e,k)=>e.firstElementChild.addEventListener('click',()=>{quiet=performance.now()+1300;shape(k,true);go(k);seen(k+.02)}))}
+  let quiet=0;const n=rows.length,phone=innerWidth<760;if(phone)$('frontiers').classList.add('flat');
+  /* a phone shows one drawing above the whole list; a tap on a field swaps the drawing */
+  const seen=phone?()=>{}:pinned($('tpin'),n-.55,t=>{const q=Math.min(n-1,t);if(performance.now()<quiet)return;shape(still?Math.round(q):q);go(Math.round(q-.12))});rows.forEach((e,k)=>e.firstElementChild.addEventListener('click',()=>{quiet=performance.now()+1300;shape(k,true);go(k);seen(k+.02)}))}
 /* The form. One field, then one optional question. FORM_URL is the Google Sheet web app address: see forms/README.md. */
 const FORM_URL='';
 {const f=$('ask'),em=$('em'),m=$('msg'),bt=f.querySelector('button span');let mail='';const send=d=>FORM_URL?fetch(FORM_URL,{method:'POST',body:new URLSearchParams(d),headers:{Accept:'application/json'}}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(r=>{if(!r.ok)throw 0}):Promise.resolve();

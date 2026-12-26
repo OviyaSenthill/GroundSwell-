@@ -85,9 +85,7 @@ main{position:relative;z-index:1}
 .terra{touch-action:pan-y}.names button{position:relative}.names .on button{box-shadow:none}.names .on button::after,.tracks .on button::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--buoy);transform-origin:0 0}.live .pin{height:calc(100svh + var(--n)*var(--per))}#cpin{--n:6;--per:15svh;pointer-events:none}.live #cpin{margin-top:-100svh}#tpin{--n:5;--per:19svh}
 /* why San Diego */
 .sdg h3{font-size:clamp(42px,7.2vw,132px);line-height:.92;letter-spacing:-.052em;max-width:9em;margin-left:-.04em}
-/* when and where */
 .diff>.wrap{position:relative}.diff{background:var(--paper)}
-.eve{display:grid;grid-template-columns:1fr 1.7fr;gap:26px clamp(24px,4vw,80px);margin:clamp(40px,5vw,90px) 0 0;border-top:2px solid var(--ink);padding-top:clamp(18px,1.8vw,30px)}.eve dt{font-weight:600;font-size:clamp(17px,1.2vw,20px);color:var(--slate)}.eve dd{margin:6px 0 0;font-family:var(--head);font-weight:700;letter-spacing:-.05em;word-spacing:-.03em;font-size:clamp(38px,5.1vw,96px);line-height:.96}
 .ptn{display:grid;grid-template-columns:1.1fr 1fr;column-gap:clamp(24px,5vw,100px);align-items:start;margin-top:clamp(70px,7vw,130px);scroll-margin-top:110px}.ptn h2{font-size:clamp(38px,5.1vw,96px);max-width:7em;border-top:2px solid var(--ink);padding-top:.32em}.ptn>div{border-top:2px solid var(--ink);padding-top:clamp(18px,1.8vw,30px)}.ptn p{font-size:clamp(19px,1.6vw,26px);line-height:1.42;color:var(--slate);max-width:24em;text-wrap:pretty}.ptn .btn{margin-top:clamp(22px,2.2vw,36px);background:var(--ink);color:var(--bone);box-shadow:none}.ptn .btn:hover,.ptn .btn:focus-visible{color:var(--ink)}.ptn .btn>span,.ptn .btn>svg{transition:color .4s,transform .5s var(--out)}
 @media (max-width:900px){.ptn{grid-template-columns:1fr}.ptn>div{border:0}.ptn .btn{width:100%}}
 .ph{aspect-ratio:1/.92}
@@ -104,7 +102,7 @@ main{position:relative;z-index:1}
 .live .sg{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto auto auto;padding-block:84px max(34px,env(safe-area-inset-bottom))}.live .lst{display:contents}.live .tracks h2{grid-row:1;margin:0;color:var(--bone);font-size:clamp(38px,11vw,46px);letter-spacing:-.045em}.live .stage canvas{grid-row:2;height:100%;margin:6px 0 14px}.live .tracks .prog{grid-row:3;margin-bottom:22px}.live #tl{grid-row:4}.live .td{grid-row:5;margin-top:12px;font-size:18px;line-height:1.42;min-height:4.3em}
 .live .tracks li,.live .tracks li:last-child{display:none;border:0}.live .tracks li.on{display:block}.live .tracks button{padding:0}.live .tracks b{font-size:min(8.3vw,40px)}.live .tracks button span{font-size:17px;margin-top:8px}.live .tracks .on button::after{display:none}
 
-.eve{grid-template-columns:1fr}.sdg h3{font-size:clamp(44px,13.6vw,64px)}#ask{flex-direction:column;align-items:stretch;border:0;gap:14px}#ask input{border-bottom:2px solid rgba(240,244,244,.55);flex:none}#ask input:focus{border-color:var(--buoy)}#ask button{padding:0 22px;height:58px;background:var(--bone);color:var(--ink);border-radius:3px;justify-content:space-between}#ask button svg{color:var(--ink)}}
+.sdg h3{font-size:clamp(44px,13.6vw,64px)}#ask{flex-direction:column;align-items:stretch;border:0;gap:14px}#ask input{border-bottom:2px solid rgba(240,244,244,.55);flex:none}#ask input:focus{border-color:var(--buoy)}#ask button{padding:0 22px;height:58px;background:var(--bone);color:var(--ink);border-radius:3px;justify-content:space-between}#ask button svg{color:var(--ink)}}
 @media (max-height:760px) and (min-width:901px){.sg{padding-block:70px 14px}.tracks b{font-size:min(3.9vw,6.8svh)}.tracks button{padding:1.25svh 0 1.5svh}.tracks h2{margin-bottom:8px}.live .stage{min-height:0}}
 @media (max-height:700px) and (min-width:901px){.names{margin-top:10px}.th{top:72px}}
 @media (max-height:480px){.stage canvas{display:none}.live .stage{min-height:0}.sg{padding-block:58px 8px;grid-template-columns:1fr}.tracks b{font-size:7.6svh}.tracks button{padding:2px 0 4px}.td{margin-top:6px;min-height:0;font-size:15px}.tracks h2{margin-bottom:4px}.terra{min-height:0}.names{display:none}.th h2{font-size:30px}.cn{font-size:30px}.ct2{min-height:0;font-size:16px}}
@@ -126,8 +124,6 @@ main{position:relative;z-index:1}
 .bar.lt{color:var(--ink)}.bar::before{background:#0A3140;transition:opacity .4s,background-color .4s}.bar.lt::before{background:#EEF4F5;border-color:rgba(9,30,43,.14)}.bar.lt :focus-visible{outline-color:var(--teal)}
 /* San Diego */
 .sdg{background:var(--sand);padding-top:clamp(64px,8vw,150px)}
-/* the facts strip */
-.eve{grid-template-columns:auto 1fr;gap:26px clamp(28px,5vw,96px)}.eve dd{font-size:clamp(34px,3.7vw,68px)}
 /* the frontiers */
 .tracks{position:relative;background:var(--tide)}.tracks h2,.live .tracks h2{color:var(--teal)}.tracks li,.tracks li:last-child{border-color:var(--line)}
 .tracks b{color:#476370}.tracks button span,.tracks li p,.td{color:var(--slate)}.tracks .on b,.tracks button:hover b{color:var(--ink)}.tracks .on span{color:var(--teal)}.tracks .on button::after,.tracks .prog i::after{background:var(--teal)}.tracks .prog i{background:rgba(9,30,43,.18)}
@@ -137,10 +133,9 @@ main{position:relative;z-index:1}
 .hero::after{background:linear-gradient(to top,rgba(5,22,33,.8),rgba(7,28,41,.42) 45%,rgba(9,30,43,0))}
 .live .deep{background:linear-gradient(transparent 62svh,#0C4252 calc(100% - 46svh),var(--abyss))}.uf::after{background:linear-gradient(rgba(5,26,38,.2),rgba(5,38,52,.1) 26%,rgba(6,44,58,.34) 68%,rgba(12,66,82,.86))}.lit .w{color:#5F8996}
 .close-s::after{background:linear-gradient(rgba(5,18,28,.12),rgba(5,20,31,.46) 40%,rgba(5,20,31,.9))}
-@media (max-width:760px){.eve{grid-template-columns:1fr}}
 /* the definition: one compact dictionary entry over open water */
 .entry{display:block;padding-top:clamp(120px,24svh,280px)}.entry>*{max-width:33em}.entry h2{font-size:clamp(40px,4.6vw,80px)}.entry .pos{display:flex;gap:.9em;margin:.7em 0 1.5em;padding:0;border:0;font-size:clamp(18px,1.4vw,22px)}.entry li{border:0;padding:0 0 1.2em 1.7em}.entry li::before{top:0}.pos,.entry q{color:#E3EEF0}@media (max-width:900px){.uf::after{background:linear-gradient(rgba(5,26,38,.3),rgba(5,34,48,.5) 34%,rgba(6,38,52,.62) 68%,rgba(12,58,74,.9))}}
-h1,h2,h3,.lit,.cn,.eve dd,.tracks b{font-weight:600;word-spacing:normal}
+h1,h2,h3,.lit,.cn,.tracks b{font-weight:600;word-spacing:normal}
 /* opening screen: when and where */
 .hero .when{margin-top:clamp(14px,1.3vw,22px);font-size:clamp(18px,1.55vw,24px);font-weight:500;color:#F3E4D8}
 /* San Diego in three lines */
@@ -150,3 +145,10 @@ h1,h2,h3,.lit,.cn,.eve dd,.tracks b{font-weight:600;word-spacing:normal}
 /* a founder with a portrait and bio */
 .team li.bio{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.4fr);gap:clamp(16px,3vw,56px);align-items:start}.bio img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:3px}.team .bio p{margin-top:10px;font-size:clamp(17px,1.45vw,24px);line-height:1.42;max-width:32em}
 @media (max-width:760px){.team li.bio{grid-template-columns:104px minmax(0,1fr)}.team .bio h3{font-size:24px}}
+/* the frontiers on a phone: one drawing above the whole list */
+.live .flat #tpin{height:auto}.live .flat .stage{position:relative;height:auto;min-height:0}.live .flat .sg{height:auto;grid-template-rows:auto auto auto;padding-block:72px 56px}
+.live .flat .stage canvas{height:300px;min-height:0;margin:10px 0 18px}.live .flat .lst .prog,.live .flat .lst .td{display:none}.live .flat #tl{grid-row:3}
+.live .flat.tracks li,.live .flat.tracks li:last-child{display:block;border-top:1px solid var(--line)}.live .flat.tracks li:last-child{border-bottom:1px solid var(--line)}
+.live .flat.tracks button{padding:14px 0 15px}.live .flat.tracks b{font-size:min(7vw,30px)}.live .flat.tracks button span{font-size:16px;margin-top:4px}
+/* on phones the buoy passes behind the email field */
+@media (max-width:760px){.close-s::after{background:linear-gradient(rgba(5,18,28,.12),rgba(5,20,31,.5) 34%,rgba(5,20,31,.7) 46%,rgba(5,20,31,.92))}}
