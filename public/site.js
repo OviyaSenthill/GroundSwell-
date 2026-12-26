@@ -12,7 +12,7 @@ if(!still){let p=0,sum=0,n=0,rest=[];const watch=t=>{const d=t-p;p=t;if(live.siz
 /* Everything that follows the scroll is read once per frame, and only while the page is moving. */
 const onS=[];let sq=false;const tick=()=>{sq=false;const y=scrollY,h=innerHeight;for(const f of onS)f(y,h)};const ask=()=>{if(!sq){sq=true;requestAnimationFrame(tick)}};addEventListener('scroll',ask,{passive:true});addEventListener('resize',ask);
 /* Header */
-const bar=$('bar');let ly=scrollY;onS.push((y,h)=>{bar.classList.toggle('on',y>h*.8);if(Math.abs(y-ly)>6){bar.classList.toggle('up',y>ly&&y>h);ly=y}});
+const bar=$('bar'),lightTop=$('sandiego'),lightEnd=$('join');let ly=scrollY;onS.push((y,h)=>{bar.classList.toggle('lt',lightTop.getBoundingClientRect().top<30&&lightEnd.getBoundingClientRect().top>30);bar.classList.toggle('on',y>h*.8);if(Math.abs(y-ly)>6){bar.classList.toggle('up',y>ly&&y>h);ly=y}});
 document.querySelector('.home').addEventListener('click',e=>{e.preventDefault();scrollTo({top:0,behavior:still?'auto':'smooth'});history.replaceState(null,'',location.pathname+location.search)});
 /* Menu */
 const menu=$('menu');$('mb').addEventListener('click',()=>{menu.classList.remove('out');menu.showModal();menu.focus();R.style.overflow='hidden';films.forEach(f=>f.v.pause())});
@@ -78,51 +78,16 @@ void main(){vec2 u=gl_FragCoord.xy/R;float asp=R.x/R.y;vec2 p=vec2((u.x-.5)*asp,
   const run=s=>{if(!on)return;clock+=Math.min(.05,Math.max(0,(s-last)/1000));last=s;draw();requestAnimationFrame(run)};fit();draw();addEventListener('resize',()=>{fit();draw()});
   const go=v=>{if(v){fit();draw()}if(still){return}if(v&&!on){on=true;last=performance.now();requestAnimationFrame(run)}else on=v};if(!force)new IntersectionObserver(e=>go(e[e.length-1].isIntersecting)).observe(c);return{go}}
 const mr=rays($('mrays'));$('mb').addEventListener('click',()=>mr.go(true));menu.addEventListener('close',()=>mr.go(false));
-/* groundswell: ribbons drawn on the graphics card, some behind the letters and some in front. */
-const word=$('word'),wcv=word.querySelector('canvas'),gl=wcv.getContext('webgl',{alpha:true,antialias:true,premultipliedAlpha:true,powerPreference:'high-performance'});
-if(gl){R.classList.add('gl');const T='groundswell',SEG=180;
-  const COM=`precision highp float;uniform vec2 R;uniform float t,fs,sm;const float TAU=6.2831853;
-  float sw(float u){return R.y*mix(.040,.030,sm)*sin(u*TAU*.8-t*.40);}`;
-  const VR=COM+`attribute vec2 a;attribute vec4 l;attribute vec3 c;uniform float ex;varying float d,h,z;varying vec3 k;
-  float ang(float u){return u*TAU*l.y+l.z-t*l.w+l.x*.34;}
-  vec2 P(float u){float g=ang(u),r=R.y*mix(.38,.35,sm)*(l.w<0.?.66:1.);return vec2(u*R.x,R.y*.5+sw(u)*1.3+l.x*r*cos(g)+sin(u*TAU*1.3+t*.22)*r*.10);}
-  void main(){float u=a.x*1.06-.03;vec2 p=P(u),q=P(u+.002);vec2 n=normalize(q-p);n=vec2(-n.y,n.x);z=sin(ang(u))*l.x;h=c.x*.5+ex;float w=h+1.;d=a.y*w;p+=n*d;k=vec3(c.y,c.z,0.);gl_Position=vec4(p.x/R.x*2.-1.,1.-p.y/R.y*2.,0.,1.);}`;
-  const FR=`precision highp float;varying float d,h,z;varying vec3 k;uniform float pass,sm;
-  void main(){float a=clamp(h+.5-abs(d),0.,1.),f=smoothstep(-.07,.07,z);vec3 c=k.x>1.5?vec3(.961,.706,.09):k.x>.5?vec3(.29,.65,.72):vec3(.514,.784,.765);float dp=abs(z);
-  if(sm>.5&&k.x<1.5){if(pass<.5)a*=.24+.34*dp;else a=0.;}else if(pass<.5)a*=(1.-f)*(k.x>1.5?.8:.20+.34*dp);else if(pass<1.5)a*=f*smoothstep(.02,.2,dp);else a*=f*(k.x>1.5?1.:.42+.58*dp);
-  a*=k.y;gl_FragColor=pass>.5&&pass<1.5?vec4(0.,0.,0.,a):vec4(c*a,a);}`;
-  const VT=COM+`attribute vec2 a;varying vec2 v;void main(){v=a;float u=a.x;gl_Position=vec4(a.x*2.-1.,1.-(a.y*R.y+sw(u))/R.y*2.,0.,1.);}`;
-  const FT=`precision highp float;varying vec2 v;uniform sampler2D x;void main(){float a=texture2D(x,v).a;vec3 c=mix(vec3(1.),vec3(.80,.885,.90),smoothstep(.36,.64,v.y));gl_FragColor=vec4(c*a,a);}`;
-  const pg=(v,f)=>{const p=gl.createProgram();[[gl.VERTEX_SHADER,v],[gl.FRAGMENT_SHADER,f]].forEach(([k,s])=>{const o=gl.createShader(k);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))console.error(gl.getShaderInfoLog(o));gl.attachShader(p,o)});gl.linkProgram(p);p.u=n=>gl.getUniformLocation(p,n);p.a=n=>gl.getAttribLocation(p,n);return p};
-  const pr=pg(VR,FR),pt=pg(VT,FT),bR=gl.createBuffer(),bT=gl.createBuffer(),tx=gl.createTexture();let n=0,W=0,H=0,D=1,small=false,on=false,clock=0,last=0,TV=0;
-  const build=()=>{const v=[],add=(q,tw,ph,sp,w,kind,al)=>{const L=[q,tw,ph,sp],C=[w,kind,al];const pt=(i,s)=>v.push(i/SEG,s,...L,...C);if(v.length){const e=v.slice(-9);v.push(...e);pt(0,-1)}for(let i=0;i<=SEG;i++){pt(i,-1);pt(i,1)}};
-    const N=small?12:20,tw=small?.66:.84;for(let i=0;i<N;i++){const q=i/(N-1)*2-1;add(q,tw,1.1,.15,small?1:1.25,0,1)}const M=small?4:6;for(let i=0;i<M;i++)add(i/(M-1)*2-1,small?.86:1.12,3.4,-.12,small?1.3:1.9,1,1);add(.84,small?.86:1.18,.2,.17,small?2.1:3,2,1);
-    n=v.length/9;gl.bindBuffer(gl.ARRAY_BUFFER,bR);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(v),gl.STATIC_DRAW);
-    const g=[];for(let i=0;i<=120;i++)g.push(i/120,0,i/120,1);TV=g.length/2;gl.bindBuffer(gl.ARRAY_BUFFER,bT);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(g),gl.STATIC_DRAW)};
-  const text=()=>{const o=document.createElement('canvas');o.width=wcv.width;o.height=wcv.height;const x=o.getContext('2d');x.scale(D,D);x.fillStyle='#fff';const tr=-.045,f=s=>`700 ${s}px "TeX Gyre Heros"`;let s=100;x.font=f(s);const wd=()=>{let p=0;const a=[];for(let i=0;i<T.length;i++){const w=x.measureText(T.slice(0,i+1)).width-x.measureText(T.slice(0,i)).width;a.push(p);p+=w+s*tr}return[a,p-s*tr]};let[a,w]=wd();s=100*W*(small?.90:.84)/w;x.font=f(s);[a,w]=wd();for(let i=0;i<T.length;i++)x.fillText(T[i],(W-w)/2+a[i],H*.5+s*.27);
-    gl.bindTexture(gl.TEXTURE_2D,tx);gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,true);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,o);for(const[k,v]of[[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]])gl.texParameteri(gl.TEXTURE_2D,k,v)};
-  const fit=()=>{const r=wcv.getBoundingClientRect(),d=dpr(1.25,2);if(!r.width||(W===r.width&&H===r.height&&D===d))return;W=r.width;H=r.height;D=d;small=W<700;wcv.width=Math.round(W*D);wcv.height=Math.round(H*D);build();text()};
-  const draw=()=>{gl.viewport(0,0,wcv.width,wcv.height);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);gl.enable(gl.BLEND);
-    const base=p=>{gl.useProgram(p);gl.uniform2f(p.u('R'),wcv.width,wcv.height);gl.uniform1f(p.u('t'),clock);gl.uniform1f(p.u('sm'),small?1:0)};
-    const rib=(ps,ex)=>{base(pr);gl.bindBuffer(gl.ARRAY_BUFFER,bR);[['a',2,0],['l',4,8],['c',3,24]].forEach(([k,m,o])=>{const i=pr.a(k);gl.enableVertexAttribArray(i);gl.vertexAttribPointer(i,m,gl.FLOAT,false,36,o)});gl.uniform1f(pr.u('pass'),ps);gl.uniform1f(pr.u('ex'),ex*D);gl.uniform1f(pr.u('fs'),D);gl.drawArrays(gl.TRIANGLE_STRIP,0,n)};
-    gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);rib(0,D>1.5?.35:0);
-    base(pt);gl.bindBuffer(gl.ARRAY_BUFFER,bT);const i=pt.a('a');gl.enableVertexAttribArray(i);gl.vertexAttribPointer(i,2,gl.FLOAT,false,0,0);gl.bindTexture(gl.TEXTURE_2D,tx);gl.drawArrays(gl.TRIANGLE_STRIP,0,TV);
-    gl.blendFunc(gl.ZERO,gl.ONE_MINUS_SRC_ALPHA);rib(1,small?1.1:2);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);rib(2,D>1.5?.35:0)};
-  /* the clock moves by at most one ordinary frame, so a busy moment never makes the lines jump */
-  const run=s=>{if(!on)return;if(menu.open){last=s;requestAnimationFrame(run);return}clock+=Math.min(.034,Math.max(0,(s-last)/1000));last=s;draw();requestAnimationFrame(run)};refits.push(()=>{W=0;fit();draw()});
-  document.fonts.load('700 40px "TeX Gyre Heros"').then(()=>{W=0;fit();clock=5;draw()});let z;addEventListener('resize',()=>{clearTimeout(z);z=setTimeout(()=>{fit();draw()},80)});
-  wcv.addEventListener('webglcontextlost',()=>R.classList.remove('gl'));
-  if(!still)new IntersectionObserver(e=>{const v=e[e.length-1].isIntersecting;active(wcv,v);if(v&&!on){on=true;last=performance.now();requestAnimationFrame(run)}else on=v},{rootMargin:'60px'}).observe(word)}
 /* A pinned screen that follows the scroll. It reports one number, 0 to n, that moves exactly with the page in both
    directions. The drawing eases towards it, so a wheel's steps turn into one smooth motion and nothing is ever held. */
 function pinned(pin,n,f){let was=-1;onS.push((y,h)=>{const r=pin.getBoundingClientRect();const v=cl(-r.top/(r.height-h))*n;if(v!==was){was=v;f(v)}});
   return k=>{const r=pin.getBoundingClientRect(),y=Math.round(scrollY+r.top+(r.height-innerHeight)*k/n);scrollTo({top:y,behavior:'instant'})}}
 /* The coast. Real elevation and sea floor, lit once by a low sun. It is drawn only while the camera is moving. */
-{const AT=[[.0743,.2082],[.2514,.3009],[.5796,.2405],[.5623,.3641],[.5298,.4442],[.5135,.4442],[.5298,.4699],[.5663,.4756],[.6151,.5155],[.7512,.7423]],AR3=6/7,map=$('map'),cv=map.querySelector('.g3'),li=[...$('city').children],cn=$('cn'),ct=$('ct'),first=[cn.textContent,ct.textContent],phone=innerWidth<760;
+{const AT=[[.5298,.4442],[.5135,.4442],[.5298,.4699],[.5663,.4756],[.6151,.5155],[.7512,.7423]],AR3=6/7,map=$('map'),cv=map.querySelector('.g3'),li=[...$('city').children],cn=$('cn'),ct=$('ct'),first=[cn.textContent,ct.textContent],phone=innerWidth<760;
   /* camera stops: [target u, target v, distance, bearing, tilt] */
   const KEY=[[.47,.50,phone?1.02:.80,.10,.98],[.13,.27,.40,.34,.56],[.255,.325,.36,.30,.52],[.565,.30,.42,.22,.60],[.555,.385,.36,.28,.55],[.53,.445,.31,.34,.54],[.515,.455,.29,.42,.53],[.528,.475,.29,.46,.53],[.562,.482,.30,.50,.53],[.612,.525,.31,.54,.53],[.745,.735,.34,.34,.52]];
-  /* a phone visits six cities, from Hawthorne down the coast to San Diego; a computer visits all ten */
-  if(phone){li.splice(0,4).forEach(e=>e.remove());AT.splice(0,4);KEY.splice(1,4);[...$('cp').children].slice(6).forEach(e=>e.remove());$('cpin').style.setProperty('--n',6)}
+  /* six stops, from Hawthorne down the coast to San Diego */
+  KEY.splice(1,4);
   const pins=AT.map(()=>{const e=document.createElement('i');e.className='pinm';map.querySelector('.pins').append(e);return e});
   let cur=-1,at=KEY[0].slice(),goal=at.slice(),soft=1,going=false,last=0;const g=cv.getContext('webgl',{alpha:false,antialias:true});let ready=false,P,N=0,V=null,hts=[],U;
   /* names change at most a few times a second, so a fast pass never flickers through the list */
@@ -177,7 +142,7 @@ if(g){const small=innerWidth<760,N=small?14000:17000;let sd=7;const rnd=()=>{sd=
 void main(){vec3 p=a.xyz;if(a.w<-.5)p.y+=.075*sin(p.x*3.1+p.z*1.2-t*.9)+.045*sin(p.x*1.7-p.z*4.1+t*.7)+.018*sin(p.x*9.+p.z*7.-t*1.7);
 vec4 o=m*vec4(p,1.);gl_Position=o;float y=o.y/o.w,z=o.w/dd,cut=smoothstep(-.012,.012,(y-ln)*sd),lit=exp(-abs(y-ln)*26.);
 am=clamp(max(a.w,0.)+lit*.85,0.,1.);sh=clamp(1.3-(z-1.)*1.9,.14,1.25)*cut*(1.+lit*.7);gl_PointSize=px*(1.+.5*r)*(1.+.3*max(a.w,0.))*(1.+lit*.35)/z;}`,
-  `precision mediump float;varying float am,sh;void main(){vec2 d=gl_PointCoord-.5;float a=smoothstep(.5,.08,length(d));vec3 c=mix(vec3(.60,.84,.86),vec3(1.,.74,.24),am);float o=a*min(sh,1.);gl_FragColor=vec4(c*o,o);}`);
+  `precision mediump float;varying float am,sh;void main(){vec2 d=gl_PointCoord-.5;float a=smoothstep(.5,.08,length(d));vec3 c=mix(vec3(.02,.34,.40),vec3(.13,.58,.65),am);float o=a*min(sh,1.);gl_FragColor=vec4(c*o,o);}`);
   const rb=new Float32Array(N);for(let i=0;i<N;i++)rb[i]=rnd();const br=g.createBuffer();g.bindBuffer(g.ARRAY_BUFFER,br);g.bufferData(g.ARRAY_BUFFER,rb,g.STATIC_DRAW);const ia=P.a('a'),ir=P.a('r'),U={};'m t px dd ln sd'.split(' ').forEach(k=>U[k]=P.u(k));
   let from=0,to=0,k=1,want=0,pos=0,on=false,going=false,last=0,clock=0,W=0,H=0;const at=(i,b,c)=>{g.bindBuffer(g.ARRAY_BUFFER,b);g.enableVertexAttribArray(i);g.vertexAttribPointer(i,c,g.FLOAT,false,0,0)};
   const fit=()=>{const r=cv.getBoundingClientRect(),d=dpr(1,2);W=r.width;H=r.height;const w=Math.round(W*d),h=Math.round(H*d);if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}};
@@ -202,11 +167,11 @@ const FORM_URL='';
   em.addEventListener('input',()=>{f.classList.remove('bad');em.removeAttribute('aria-invalid')});
   let about='invitation';const note=$('jp'),n0=note.textContent,jh=note.previousElementSibling,h0=jh.textContent;const to=p=>{if(about===p)return;about=p;jh.textContent=p==='partner'?'Become a partner.':h0;note.textContent=p==='partner'?'Leave your email and we will write back with what partnering looks like.':n0;bt.textContent=p==='partner'?'Become a partner':'Request an invitation'};$('pt').addEventListener('click',()=>to('partner'));document.querySelectorAll('.ask,.hero .btn,.mf .btn').forEach(b=>b.addEventListener('click',()=>to('invitation')));
   f.addEventListener('submit',async e=>{e.preventDefault();if(!mail&&!em.checkValidity()){f.classList.add('bad');em.setAttribute('aria-invalid',true);m.textContent='That email address does not look complete.';em.focus();return}
-    try{if(!mail){const v=em.value.trim();m.textContent='Sending.';await send({email:v,about});mail=v;em.type='text';em.inputMode='text';em.required=false;em.autocomplete='off';em.value='';em.name='work';em.placeholder=hand?'What are you working on?':'What are you working on, or who should we meet?';f.querySelector('label').textContent='What are you working on, or who should we meet? Optional.';bt.textContent='Send';m.textContent='Got it. One more, if you like.';em.focus()}
+    try{if(!mail){const v=em.value.trim();m.textContent='Sending.';await send({email:v,about});mail=v;em.type='text';em.inputMode='text';em.required=false;em.autocomplete='off';em.value='';em.name='work';em.placeholder=hand?'What are you working on?':'What are you working on, or who should we meet?';f.querySelector('label').textContent='What are you working on, or who should we meet? Optional.';bt.textContent='Send';m.textContent=FORM_URL?'Got it. One more, if you like.':'This is a preview, so nothing was sent.';em.focus()}
       else{await send({email:mail,about,work:em.value.trim()});f.hidden=true;m.textContent=FORM_URL?'Thank you. We will write back to you personally.':'This is a preview, so nothing was sent.'}}catch(_){m.textContent='That did not go through. Please try again.'}})}
 /* Words that light up as they are read, and headings that arrive once. */
 const lit=$('lit');if(!still){lit.innerHTML=lit.textContent.trim().split(/\s+/).map(w=>`<span class="w">${w}</span>`).join(' ');const ws=[...lit.children];let n0=0;
 onS.push((y,h)=>{const r=lit.getBoundingClientRect();if(r.top>h||r.bottom<-h*.5)return;const p=cl((h*.86-r.top)/(r.height+h*.30)),n=Math.round(p*ws.length);for(;n0<n;n0++)ws[n0].classList.add('up');for(;n0>n;)ws[--n0].classList.remove('up')});
-document.querySelectorAll('main h2:not(.word),.sdg h3').forEach(e=>{if(e.getBoundingClientRect().top>innerHeight*.95){e.classList.add('rv');see(e,v=>v&&e.classList.add('in'),{rootMargin:'0px 0px -8% 0px'})}})}
+document.querySelectorAll('main h2,.sdg h3').forEach(e=>{if(e.getBoundingClientRect().top>innerHeight*.95){e.classList.add('rv');see(e,v=>v&&e.classList.add('in'),{rootMargin:'0px 0px -8% 0px'})}})}
 document.fonts.ready.then(horizon);tick();
 })();

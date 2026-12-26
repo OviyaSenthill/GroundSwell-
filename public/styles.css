@@ -1,8 +1,5 @@
-@font-face{font-family:"TeX Gyre Heros";src:url("assets/fonts/TeXGyreHeros-Bold.woff2") format("woff2");font-weight:700;font-display:swap}
-@font-face{font-family:"IBM Plex Sans";src:url("assets/fonts/ibm-plex-sans-latin-400-normal.woff2") format("woff2");font-weight:400;font-display:swap}
-@font-face{font-family:"IBM Plex Sans";src:url("assets/fonts/ibm-plex-sans-latin-500-normal.woff2") format("woff2");font-weight:500;font-display:swap}
-@font-face{font-family:"IBM Plex Sans";src:url("assets/fonts/ibm-plex-sans-latin-600-normal.woff2") format("woff2");font-weight:600;font-display:swap}
-:root{--ink:#091E2B;--abyss:#061722;--glass:#83C8C3;--bone:#F0F4F4;--paper:#EAF1F3;--slate:#3E545E;--mist:#B7C9CF;--buoy:#F5B417;--line:rgba(240,244,244,.2);--m:clamp(20px,4.45vw,72px);--ease:cubic-bezier(.2,0,0,1);--out:cubic-bezier(.16,1,.3,1);--head:"TeX Gyre Heros","Helvetica Neue",Helvetica,Arial,sans-serif;--sans:"IBM Plex Sans","Helvetica Neue",Arial,sans-serif}
+@font-face{font-family:"Geist";src:url("assets/fonts/geist-latin.woff2") format("woff2");font-weight:100 900;font-display:swap}
+:root{--ink:#091E2B;--abyss:#061722;--glass:#83C8C3;--bone:#F0F4F4;--paper:#EAF1F3;--slate:#3E545E;--mist:#B7C9CF;--buoy:#F5B417;--line:rgba(240,244,244,.2);--m:clamp(20px,4.45vw,72px);--ease:cubic-bezier(.2,0,0,1);--out:cubic-bezier(.16,1,.3,1);--head:"Geist","Helvetica Neue",Helvetica,Arial,sans-serif;--sans:var(--head)}
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;background:var(--ink);scroll-behavior:smooth}
 body{margin:0;color:var(--bone);font:400 18px/1.5 var(--sans);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
@@ -42,13 +39,12 @@ main{position:relative;z-index:1}
 .name{position:absolute;left:0;right:0;bottom:calc(100% - var(--hz,31svh) + var(--gap,14px));padding-inline:var(--m);max-width:1760px;margin-inline:auto}.name svg{display:block;width:100%;height:auto;overflow:hidden}.name .n2{display:none}.name path{transform:translateY(104%);animation:stand 1.5s calc(.25s + var(--i)*.045s) var(--out) forwards}@keyframes stand{to{transform:none}}
 /* below the surface */
 .deep{position:relative;background:linear-gradient(#0B3547,#07202E 60%,var(--abyss));padding-block:clamp(24px,3vw,56px) clamp(64px,8vw,150px)}
-.word{position:relative;height:clamp(290px,42vw,740px);margin:0;touch-action:pan-y}.word span{position:absolute;inset:0;display:grid;place-items:center;font-size:17.2vw;line-height:1;letter-spacing:-.045em}.gl .word span{opacity:0}.word canvas{position:absolute;inset:0;width:100%;height:100%}
 .entry{position:relative;display:grid;grid-template-columns:1fr 1fr;column-gap:24px;margin-top:clamp(8px,1vw,20px)}.pos{color:var(--mist);font-size:clamp(18px,1.55vw,24px);border-top:1px solid var(--line);padding-top:20px}.pos b{display:block;color:var(--bone);font-size:clamp(28px,2.6vw,44px);line-height:1.1;margin-bottom:6px}
 .entry ol{counter-reset:s}.pos span{display:block}.entry li{counter-increment:s;position:relative;border-top:1px solid var(--line);padding:20px 0 34px 52px;font-size:clamp(20px,1.85vw,30px);line-height:1.32;font-weight:500;letter-spacing:-.012em;text-wrap:pretty}.entry li::before{content:counter(s);position:absolute;left:0;top:20px;color:var(--glass);font-weight:600}.entry q{display:block;quotes:none;margin-top:10px;font-size:clamp(17px,1.25vw,20px);font-weight:400;letter-spacing:0;color:var(--mist)}
 .lit{position:relative;margin-top:clamp(64px,8vw,150px);font-size:clamp(30px,4.3vw,80px);line-height:1.06;max-width:20em;text-wrap:pretty}.lit .w{color:#355461;transition:color .5s}.lit .w.up{color:var(--bone)}
 .rays{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;-webkit-mask-image:linear-gradient(rgba(0,0,0,.62),#000 62%);mask-image:linear-gradient(rgba(0,0,0,.62),#000 62%)}.menu{isolation:isolate}.menu>.rays{z-index:-1}
 .mf{margin:28px 32px 32px;padding-top:24px}.mn{display:flex;flex-direction:column;gap:14px;font-size:18px;font-weight:500;color:#D6E6E8;margin-bottom:26px}.mn .wm{height:auto;width:100%}.mf .btn{width:100%}
-.k{font-weight:600;font-size:clamp(17px,1.25vw,20px);color:var(--glass);margin-bottom:14px}section h2:not(.word){text-wrap:balance}
+.k{font-weight:600;font-size:clamp(17px,1.25vw,20px);color:var(--glass);margin-bottom:14px}section h2{text-wrap:balance}
 /* the coast in relief */
 .coast{background:var(--abyss);position:relative}.terra{position:sticky;top:0;height:100svh;min-height:520px;overflow:hidden;isolation:isolate}.terra img,.terra canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}.terra canvas{z-index:-1;opacity:0;transition:opacity .8s}.g3on .terra canvas{opacity:1}
 .terra::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(var(--abyss),rgba(6,23,34,.55) 20%,transparent 40%,transparent 50%,rgba(6,23,34,.80) 78%,var(--abyss))}
@@ -86,7 +82,7 @@ main{position:relative;z-index:1}
 /* the map */
 .pins{position:absolute;inset:0;z-index:-1;pointer-events:none}.pinm{position:absolute;left:0;top:0;width:0;height:0;opacity:0}.g3on .pinm{opacity:1}
 .pinm::before{content:"";position:absolute;left:-3px;top:-3px;width:6px;height:6px;border-radius:50%;background:#FFEFCB;box-shadow:0 0 0 5px rgba(245,180,23,.20);transition:transform .6s var(--out),box-shadow .6s}.pinm::after{content:"";position:absolute;left:-1px;bottom:3px;width:2px;height:96px;background:linear-gradient(transparent,rgba(255,206,110,.95));transform:scaleY(.16);transform-origin:0 100%;opacity:.6;transition:transform .8s var(--out),opacity .6s}.pinm.on::before{transform:scale(1.7);box-shadow:0 0 0 7px rgba(245,180,23,.26)}.pinm.on::after{transform:none;opacity:1}
-.terra{touch-action:pan-y}.names button{position:relative}.names .on button{box-shadow:none}.names .on button::after,.tracks .on button::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--buoy);transform-origin:0 0}.live .pin{height:calc(100svh + var(--n)*var(--per))}#cpin{--n:10;--per:15svh;pointer-events:none}.live #cpin{margin-top:-100svh}#tpin{--n:5;--per:19svh}
+.terra{touch-action:pan-y}.names button{position:relative}.names .on button{box-shadow:none}.names .on button::after,.tracks .on button::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--buoy);transform-origin:0 0}.live .pin{height:calc(100svh + var(--n)*var(--per))}#cpin{--n:6;--per:15svh;pointer-events:none}.live #cpin{margin-top:-100svh}#tpin{--n:5;--per:19svh}
 /* why San Diego */
 .sdg h3{font-size:clamp(42px,7.2vw,132px);line-height:.92;letter-spacing:-.052em;max-width:9em;margin-left:-.04em}
 .why{display:grid;grid-template-columns:1.22fr 1fr;gap:clamp(30px,3.4vw,60px) clamp(28px,5vw,96px);margin-top:clamp(44px,6vw,110px)}.w1{grid-row:1/3;border-top:2px solid var(--buoy);padding-top:clamp(18px,1.8vw,30px)}.w2,.w3{border-top:1px solid rgba(240,244,244,.32);padding-top:clamp(16px,1.5vw,24px)}
@@ -120,3 +116,33 @@ main{position:relative;z-index:1}
 @media (max-width:900px) and (max-aspect-ratio:4/5){.name .n2{gap:3.4vw;justify-items:start}.name .n2 svg:last-child{width:75.11%}.name{--gap:22px}}
 @media (max-width:760px){.hero-r p,.entry q,.diff .wrap>p,.ptn p,.w3 p{text-wrap:balance}.ptn h2{max-width:none}.team ul{gap:44px;margin-top:34px}.team li{display:block;border:0;padding:0}.team .ph{aspect-ratio:1/1.08}.team h3{margin-top:18px;font-size:30px}.entry .pos p{display:flex;flex-wrap:wrap;column-gap:18px}.entry .pos p b{flex:0 0 100%}}
 @media (prefers-reduced-motion:reduce){.name{-webkit-mask-image:none;mask-image:none}html{scroll-behavior:auto}.rv{opacity:1;transform:none}}
+
+/* Light sections. The film at each end and the map stay dark; everything between them is foam, sand and tide. */
+:root{--foam:#EEF4F5;--sand:#E9E2D8;--tide:#D3E3E8;--teal:#01656C;--paper:var(--foam);--wave:clamp(28px,5vw,96px)}
+.sdg,.diff,.tracks,.team{--slate:#35525D;--line:rgba(9,30,43,.2);color:var(--ink)}
+.sdg :focus-visible,.diff :focus-visible,.tracks :focus-visible,.team :focus-visible{outline-color:var(--teal)}
+.sdg::before,.tracks::before,.team::before,.close::before{content:"";position:absolute;z-index:1;left:0;right:0;bottom:calc(100% - 1px);height:var(--wave);background:center/100% 100% no-repeat;pointer-events:none}
+.sdg::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 100' preserveAspectRatio='none'%3E%3Cpath fill='%23E9E2D8' d='M0 62C220 10 420 4 700 40S1200 96 1440 34V101H0Z'/%3E%3C/svg%3E")}.tracks::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 100' preserveAspectRatio='none'%3E%3Cpath fill='%23D3E3E8' d='M0 62C220 10 420 4 700 40S1200 96 1440 34V101H0Z'/%3E%3C/svg%3E");transform:scaleX(-1)}.team::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 100' preserveAspectRatio='none'%3E%3Cpath fill='%23EEF4F5' d='M0 62C220 10 420 4 700 40S1200 96 1440 34V101H0Z'/%3E%3C/svg%3E")}
+.close::before{bottom:auto;top:-1px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 100' preserveAspectRatio='none'%3E%3Cpath fill='%23EEF4F5' d='M0 62C220 10 420 4 700 40S1200 96 1440 34V101H0Z'/%3E%3C/svg%3E");transform:scale(-1)}
+/* the wave from sand to foam */
+.sdg{padding-bottom:calc(clamp(76px,8vw,150px) + var(--wave))}.sdg::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:var(--wave);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 100' preserveAspectRatio='none'%3E%3Cpath fill='%23EEF4F5' d='M0 62C220 10 420 4 700 40S1200 96 1440 34V101H0Z'/%3E%3C/svg%3E") center/100% 100% no-repeat;transform:scaleX(-1);pointer-events:none}
+/* header */
+.bar.lt{color:var(--ink)}.bar::before{background:#0A3140;transition:opacity .4s,background-color .4s}.bar.lt::before{background:#EEF4F5;border-color:rgba(9,30,43,.14)}.bar.lt :focus-visible{outline-color:var(--teal)}
+/* San Diego */
+.sdg{background:var(--sand);padding-top:clamp(64px,8vw,150px)}.w1{border-color:var(--teal)}.w2,.w3{border-color:var(--line)}.why strong{color:var(--ink)}.why p:not(.big){color:var(--slate)}
+/* the facts strip */
+.eve{grid-template-columns:auto auto auto 1fr;gap:26px clamp(28px,5vw,96px)}.eve dd{font-size:clamp(34px,3.7vw,68px)}
+/* the frontiers */
+.tracks{position:relative;background:var(--tide)}.tracks h2,.live .tracks h2{color:var(--teal)}.tracks li,.tracks li:last-child{border-color:var(--line)}
+.tracks b{color:#476370}.tracks button span,.tracks li p,.td{color:var(--slate)}.tracks .on b,.tracks button:hover b{color:var(--ink)}.tracks .on span{color:var(--teal)}.tracks .on button::after,.tracks .prog i::after{background:var(--teal)}.tracks .prog i{background:rgba(9,30,43,.18)}
+/* the team, by name until portraits and bios are ready */
+.team{position:relative}.team ul{display:block;border-top:2px solid var(--ink);margin-top:clamp(34px,4vw,72px)}.team li,.team li:last-child{display:block;border:0;border-bottom:1px solid #AFC3CB;padding:clamp(16px,1.7vw,30px) 0}.team h3{margin:0;font-size:clamp(32px,4.4vw,78px)}
+/* more of the light under the sea and of the dusk above it */
+.hero::after{background:linear-gradient(to top,rgba(5,22,33,.8),rgba(7,28,41,.42) 45%,rgba(9,30,43,0))}
+.live .deep{background:linear-gradient(transparent 62svh,#0C4252 calc(100% - 46svh),var(--abyss))}.uf::after{background:linear-gradient(rgba(5,26,38,.2),rgba(5,38,52,.1) 26%,rgba(6,44,58,.34) 68%,rgba(12,66,82,.86))}.lit .w{color:#5F8996}
+.close-s::after{background:linear-gradient(rgba(5,18,28,.12),rgba(5,20,31,.46) 40%,rgba(5,20,31,.9))}
+@media (max-width:900px){.eve{grid-template-columns:1fr 1fr}.eve div:last-child{grid-column:1/-1}}
+@media (max-width:760px){.eve{grid-template-columns:1fr 1fr}.eve div:nth-child(n+3){grid-column:1/-1}}
+/* the definition: one compact dictionary entry over open water */
+.entry{display:block;padding-top:clamp(120px,24svh,280px)}.entry>*{max-width:33em}.entry h2{font-size:clamp(40px,4.6vw,80px)}.entry .pos{display:flex;gap:.9em;margin:.7em 0 1.5em;padding:0;border:0;font-size:clamp(18px,1.4vw,22px)}.entry li{border:0;padding:0 0 1.2em 1.7em}.entry li::before{top:0}.pos,.entry q{color:#E3EEF0}@media (max-width:900px){.uf::after{background:linear-gradient(rgba(5,26,38,.3),rgba(5,34,48,.5) 34%,rgba(6,38,52,.62) 68%,rgba(12,58,74,.9))}}
+h1,h2,h3,.lit,.cn,.big,.why h4,.eve dd,.tracks b{font-weight:600;word-spacing:normal}
