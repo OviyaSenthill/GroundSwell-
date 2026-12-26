@@ -1,0 +1,8 @@
+Groundswell website credits
+
+Films of the sea and of the light under it: computer rendered for Groundswell.
+Relief map: made for Groundswell from Terrain Tiles by Mapzen and Tilezen, which combine data from the U.S. Geological Survey,
+the Global Multi-Resolution Topography synthesis (GMRT) and NOAA ETOPO1.
+Full source list: https://github.com/tilezen/joerd/blob/master/docs/attribution.md
+Type: TeX Gyre Heros (GUST Font License) and IBM Plex Sans (SIL Open Font License).
+Code: written for Groundswell. No libraries.

@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
 import { CallsToAction } from "@/components/sections/CallsToAction";
@@ -10,7 +11,13 @@ import { Stats } from "@/components/sections/Stats";
 import { Why } from "@/components/sections/Why";
 import { WaveDivider } from "@/components/visuals/WaveDivider";
 
-export default function Home() {
+/** The previous homepage, kept only so the two designs can be compared. */
+export const metadata: Metadata = {
+  alternates: { canonical: "/original" },
+  robots: { index: false, follow: false },
+};
+
+export default function Original() {
   return (
     <>
       <a

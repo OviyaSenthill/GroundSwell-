@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Hand-written static homepage, shipped as delivered.
+    "public/**",
   ]),
 ]);
 
