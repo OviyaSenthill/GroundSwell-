@@ -1,7 +1,7 @@
 # Groundswell
 
 > **`new-look` branch:** `/` serves the static homepage in `public/` (`index.html`, `styles.css`, `site.js`, `assets/`).
-> Edit its words in `public/index.html`. Set `FORM_URL` near the end of `public/site.js` before going live; until then
+> Edit its words in `public/index.html`. Connect the form with the steps in `forms/README.md` before going live; until then
 > no invitation requests are saved. The previous design, described below, is at `/original` for comparison.
 
 Marketing site for Groundswell, an invite-only summit at UC San Diego.
