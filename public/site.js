@@ -111,7 +111,7 @@ function pinned(pin,n,f){let was=-1;onS.push((y,h)=>{const r=pin.getBoundingClie
     g.viewport(0,0,cv.width,cv.height);g.clearColor(.0235,.09,.133,1);g.clear(g.COLOR_BUFFER_BIT|g.DEPTH_BUFFER_BIT);g.uniformMatrix4fv(U.m,false,m);g.uniform3f(U.e,...E);g.uniform2f(U.fg,ds*1.12,ds*2.6);g.drawElements(g.TRIANGLES,N,g.UNSIGNED_INT,0);
     AT.forEach((a,i)=>{const X=a[0],Y=hts[i],Z=a[1]*AR3,q=j=>m[j]*X+m[4+j]*Y+m[8+j]*Z+m[12+j],w=q(3);pins[i].style.transform=w>0?`translate3d(${((q(0)/w*.5+.5)*V.w).toFixed(1)}px,${((.5-q(1)/w*.5)*V.h).toFixed(1)}px,0)`:'translate3d(-99px,-99px,0)'})};
   const run=s=>{draw(s);if(at.some((v,i)=>Math.abs(v-goal[i])>2e-4))requestAnimationFrame(run);else{going=false;active(cv,false)}},kick=()=>{if(ready&&!going){if(still){draw(0);return}going=true;active(cv,true);last=performance.now();requestAnimationFrame(run)}};
-  const load=()=>{if(load.d)return;load.d=1;start().catch(()=>{})};addEventListener('load',()=>setTimeout(()=>idle(load),900));see(map,v=>v&&load(),{rootMargin:'1200px'});
+  const load=()=>{if(load.d)return;load.d=1;start().catch(()=>{})};/* built once reading has begun, not while the first screen loads */onS.push(y=>{if(y>24&&!load.d)idle(load)});see(map,v=>v&&load(),{rootMargin:'600px'});
   const again=()=>{if(ready){fit();draw(performance.now())}};addEventListener('resize',again);refits.push(again);cv.addEventListener('webglcontextlost',()=>R.classList.remove('g3on'));
   /* the map's own words are gone before the next section reaches them */
   const sd=$('sandiego').querySelector('.wrap'),tx0={o:-1},tx=[map.querySelector('.th'),map.querySelector('.tc'),map.querySelector('.pins')];onS.push((y,h)=>{const t=sd.getBoundingClientRect().top;const o=ss(.80,1.12,t/h);if(o===tx0.o)return;tx0.o=o;tx.forEach(e=>{e.style.opacity=o;e.style.visibility=o?'':'hidden'})});
@@ -154,7 +154,7 @@ am=clamp(max(a.w,0.)+lit*.85,0.,1.);sh=clamp(1.3-(z-1.)*1.9,.14,1.25)*cut*(1.+li
     g.viewport(0,0,cv.width,cv.height);g.clearColor(0,0,0,0);g.clear(g.COLOR_BUFFER_BIT);g.useProgram(P.p);g.enable(g.BLEND);g.blendFunc(g.ONE,g.ONE_MINUS_SRC_ALPHA);at(ir,br,1);g.uniform1f(U.t,clock+3);g.uniform1f(U.px,Math.max(1.5,Math.min(cv.width,cv.height)/(small?300:330)));
     if(k<=0)one(from,-3,1);else if(k<1){one(from,ln,-1);one(to,ln,1)}else one(to,-3,1)};
   const run=s=>{if(!on){going=false;return}menu.open?last=s:draw(s);requestAnimationFrame(run)};
-  const build=()=>{const j=todo.shift();if(!j)return;j();if(S.length===1||still){fit();draw(performance.now())}idle(build)};addEventListener('load',()=>setTimeout(()=>idle(build),1500));see(cv,v=>{if(v&&!S.length)build()},{rootMargin:'900px'});
+  const build=()=>{const j=todo.shift();if(!j)return;j();if(S.length===1||still){fit();draw(performance.now())}idle(build)};see(cv,v=>{if(v&&!S.length)build()},{rootMargin:'1800px'});
   see(cv,v=>{on=v&&!still;active(cv,on);if(on&&!going){going=true;fit();last=performance.now();requestAnimationFrame(run)}});const again=()=>{fit();draw(performance.now())};addEventListener('resize',again);refits.push(again);
   shape=(q,cut)=>{if(cut&&!still){from=jump?to:Math.round(pos);to=q;want=pos=q;k=0;jump=from!==to}else want=q;if(still){pos=q;draw(0)}}}
   /* the list works with or without the drawing */
