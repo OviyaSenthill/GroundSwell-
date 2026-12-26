@@ -83,9 +83,9 @@ const mr=rays($('mrays'));$('mb').addEventListener('click',()=>mr.go(true));menu
 function pinned(pin,n,f){let was=-1;onS.push((y,h)=>{const r=pin.getBoundingClientRect();const v=cl(-r.top/(r.height-h))*n;if(v!==was){was=v;f(v)}});
   return k=>{const r=pin.getBoundingClientRect(),y=Math.round(scrollY+r.top+(r.height-innerHeight)*k/n);scrollTo({top:y,behavior:'instant'})}}
 /* The coast. Real elevation and sea floor, lit once by a low sun. It is drawn only while the camera is moving. */
-{const AT=[[.5298,.4442],[.5135,.4442],[.5298,.4699],[.5663,.4756],[.6151,.5155],[.7512,.7423]],AR3=6/7,map=$('map'),cv=map.querySelector('.g3'),li=[...$('city').children],cn=$('cn'),ct=$('ct'),first=[cn.textContent,ct.textContent],phone=innerWidth<760;
+{const AT=[[.5298,.4442],[.5135,.4442],[.5298,.4699],[.5663,.4756],[.6151,.5155],[.7512,.7423]],AR3=6/7,map=$('map'),cv=map.querySelector('.g3'),li=[...$('city').children],cn=$('cn'),ct=$('ct'),first=[cn.textContent,ct.textContent],phone=innerWidth<760;if(phone)$('coast').classList.add('flat');
   /* camera stops: [target u, target v, distance, bearing, tilt] */
-  const KEY=[[.47,.50,phone?1.02:.80,.10,.98],[.13,.27,.40,.34,.56],[.255,.325,.36,.30,.52],[.565,.30,.42,.22,.60],[.555,.385,.36,.28,.55],[.53,.445,.31,.34,.54],[.515,.455,.29,.42,.53],[.528,.475,.29,.46,.53],[.562,.482,.30,.50,.53],[.612,.525,.31,.54,.53],[.745,.735,.34,.34,.52]];
+  const KEY=[phone?[.655,.645,1.04,0,1.02]:[.47,.50,.80,.10,.98],[.13,.27,.40,.34,.56],[.255,.325,.36,.30,.52],[.565,.30,.42,.22,.60],[.555,.385,.36,.28,.55],[.53,.445,.31,.34,.54],[.515,.455,.29,.42,.53],[.528,.475,.29,.46,.53],[.562,.482,.30,.50,.53],[.612,.525,.31,.54,.53],[.745,.735,.34,.34,.52]];
   /* six stops, from Hawthorne down the coast to San Diego */
   KEY.splice(1,4);
   const pins=AT.map(()=>{const e=document.createElement('i');e.className='pinm';map.querySelector('.pins').append(e);return e});
@@ -113,9 +113,10 @@ function pinned(pin,n,f){let was=-1;onS.push((y,h)=>{const r=pin.getBoundingClie
   const run=s=>{draw(s);if(at.some((v,i)=>Math.abs(v-goal[i])>2e-4))requestAnimationFrame(run);else{going=false;active(cv,false)}},kick=()=>{if(ready&&!going){if(still){draw(0);return}going=true;active(cv,true);last=performance.now();requestAnimationFrame(run)}};
   const load=()=>{if(load.d)return;load.d=1;start().catch(()=>{})};/* built once reading has begun, not while the first screen loads */onS.push(y=>{if(y>24&&!load.d)idle(load)});see(map,v=>v&&load(),{rootMargin:'600px'});
   const again=()=>{if(ready){fit();draw(performance.now())}};addEventListener('resize',again);refits.push(again);cv.addEventListener('webglcontextlost',()=>R.classList.remove('g3on'));
+  /* a phone shows one still view, with every city on it */
   /* the map's own words are gone before the next section reaches them */
-  const sd=$('sandiego').querySelector('.wrap'),tx0={o:-1},tx=[map.querySelector('.th'),map.querySelector('.tc'),map.querySelector('.pins')];onS.push((y,h)=>{const t=sd.getBoundingClientRect().top;const o=ss(.80,1.12,t/h);if(o===tx0.o)return;tx0.o=o;tx.forEach(e=>{e.style.opacity=o;e.style.visibility=o?'':'hidden'})});
-  const seen=pinned($('cpin'),li.length,t=>{goal=path(t);show(Math.round(t)-1);kick()});li.forEach((e,k)=>e.firstElementChild.addEventListener('click',()=>{soft=.28;seen(k+1)}))}
+  if(!phone){const sd=$('sandiego').querySelector('.wrap'),tx0={o:-1},tx=[map.querySelector('.th'),map.querySelector('.tc'),map.querySelector('.pins')];onS.push((y,h)=>{const t=sd.getBoundingClientRect().top;const o=ss(.80,1.12,t/h);if(o===tx0.o)return;tx0.o=o;tx.forEach(e=>{e.style.opacity=o;e.style.visibility=o?'':'hidden'})});
+  const seen=pinned($('cpin'),li.length,t=>{goal=path(t);show(Math.round(t)-1);kick()});li.forEach((e,k)=>e.firstElementChild.addEventListener('click',()=>{soft=.28;seen(k+1)}))}}
 /* The frontiers: one cloud of points per field. As the page scrolls, a line of light passes down the drawing and leaves
    the next machine behind it. It moves with the scroll, both ways, so nothing scatters or shakes. */
 {const cv=$('cloud'),g=cv.getContext('webgl',{alpha:true,antialias:false,premultipliedAlpha:true}),rows=[...$('tl').children],td=$('td');let shape=()=>{};
